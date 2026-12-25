@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BALOCHISTAN EDUCATION HUB – ASIF SHAH</title>
+  <meta name="description" content="Balochistan Education Hub founded by Asif Shah – Scholarships, University & Nursing Admissions, Government Jobs, MDCAT/NCAT, BEEF/PEEF, Past Papers, Merit Lists & Results." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Google Fonts: Inter & Noto Nastaliq Urdu -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Supabase JS SDK (optional live cloud mode) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0B1F3A',
+            navyLight: '#143159',
+            crimson: '#8B0000',
+            crimsonLight: '#A81010',
+            gold: '#D4AF37',
+            goldLight: '#F3D878',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            urdu: ['"Noto Nastaliq Urdu"', 'Inter', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background-color: #f4f6f9; color: #1e293b; }
+    [dir="rtl"] body { font-family: 'Noto Nastaliq Urdu', 'Inter', serif; line-height: 2; }
+    [dir="rtl"] .font-sans-force { font-family: 'Inter', sans-serif; }
+
+    /* Custom Scrollbar for horizontal chips */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Subtle animations */
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-fade { animation: fadeIn 0.35s ease forwards; }
+
+    .gradient-hero {
+      background: linear-gradient(135deg, #0B1F3A 0%, #162E52 55%, #8B0000 100%);
+    }
+    .gold-border { border-color: #D4AF37; }
+    .card-hover { transition: transform 0.25s ease, box-shadow 0.25s ease; }
+    .card-hover:hover { transform: translateY(-4px); box-shadow: 0 12px 24px -8px rgba(11, 31, 58, 0.18); }
+
+    /* Toast Notification */
+    #toast-container {
+      position: fixed;
+      top: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      width: min(92vw, 420px);
+      pointer-events: none;
+    }
+    .toast-item { pointer-events: auto; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast Notification Container (replaces alert/confirm) -->
+  <div id="toast-container"></div>
+
+  <!-- Top Utility Bar -->
+  <div class="bg-crimson text-white text-xs sm:text-sm py-2 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <a href="tel:03312880433" class="hover:text-goldLight flex items-center gap-1.5 font-sans-force">
+          <i class="fa-solid fa-phone"></i> <span>0331-2880433</span>
+        </a>
+        <span class="opacity-40">|</span>
+        <a href="https://whatsapp.com/channel/0029VbBDgRrJZg4Bymloxr1J" target="_blank" rel="noopener" class="hover:text-goldLight flex items-center gap-1.5">
+          <i class="fa-brands fa-whatsapp text-green-300"></i>
+          <span data-i18n="waChannel">WhatsApp Channel</span>
+        </a>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="dbModeBadge" class="hidden sm:inline-flex items-center gap-1 bg-navy/60 border border-gold/40 px-2.5 py-0.5 rounded-full text-[11px]">
+          <span class="w-2 h-2 rounded-full bg-gold"></span>
+          <span>Local Storage Mode</span>
+        </span>
+        <!-- Language Toggle -->
+        <button id="langToggle" onclick="toggleLanguage()" class="bg-white/15 hover:bg-white/25 border border-gold/60 text-white px-3 py-1 rounded-full text-xs font-semibold flex items-center gap-1.5 transition">
+          <i class="fa-solid fa-language text-goldLight"></i>
+          <span id="langToggleLabel">اردو</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="bg-navy text-white sticky top-0 z-40 shadow-lg border-b-2 border-gold">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <a href="#home" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-gold to-yellow-600 text-navy flex items-center justify-center shadow-md font-extrabold text-xl shrink-0">
+          <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+        <div class="leading-tight">
+          <h1 class="text-sm sm:text-lg font-extrabold tracking-wide text-white group-hover:text-goldLight transition" data-i18n="brandTitle">
+            BALOCHISTAN EDUCATION HUB
+          </h1>
+          <p class="text-[11px] sm:text-xs text-goldLight font-medium" data-i18n="brandSubtitle">
+            Founded by Asif Shah • Portal
+          </p>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-5 text-sm font-medium">
+        <a href="#home" class="hover:text-goldLight transition" data-i18n="navHome">Home</a>
+        <a href="#categories" class="hover:text-goldLight transition" data-i18n="navCategories">Categories</a>
+        <a href="#posts" class="hover:text-goldLight transition" data-i18n="navUpdates">Latest Updates</a>
+        <a href="#about" class="hover:text-goldLight transition" data-i18n="navAbout">About Us</a>
+        <a href="#contact" class="hover:text-goldLight transition" data-i18n="navContact">Contact</a>
+        <button onclick="openAdminModal()" class="bg-gold hover:bg-goldLight text-navy font-bold px-4 py-2 rounded-xl shadow flex items-center gap-2 transition">
+          <i class="fa-solid fa-user-shield"></i>
+          <span data-i18n="navAdmin">Admin Panel</span>
+        </button>
+      </nav>
+
+      <!-- Mobile Buttons -->
+      <div class="flex lg:hidden items-center gap-2">
+        <button onclick="openAdminModal()" class="bg-gold text-navy font-bold px-3 py-2 rounded-xl text-xs flex items-center gap-1.5 shadow">
+          <i class="fa-solid fa-user-shield"></i>
+          <span data-i18n="adminShort">Admin</span>
+        </button>
+        <button onclick="toggleMobileMenu()" aria-label="Menu" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white">
+          <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-navyLight border-t border-white/10 px-4 py-3 space-y-2 text-sm">
+      <a href="#home" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-white/10" data-i18n="navHome">Home</a>
+      <a href="#categories" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-white/10" data-i18n="navCategories">Categories</a>
+      <a href="#posts" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-white/10" data-i18n="navUpdates">Latest Updates</a>
+      <a href="#about" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-white/10" data-i18n="navAbout">About Us</a>
+      <a href="#contact" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-white/10" data-i18n="navContact">Contact</a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="home" class="flex-1">
+
+    <!-- Hero Section + Pinned Announcement Banner -->
+    <section class="gradient-hero text-white py-10 sm:py-14 px-4 relative overflow-hidden">
+      <div class="absolute -top-24 -right-24 w-72 h-72 bg-gold/10 rounded-full blur-3xl"></div>
+      <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-white/5 rounded-full blur-3xl"></div>
+
+      <div class="max-w-7xl mx-auto relative z-10">
+        <!-- Pinned Announcement Ticker / Banner -->
+        <div id="pinnedBanner" class="mb-7 bg-white/10 backdrop-blur-md border border-gold/60 rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-lg">
+          <div class="flex items-start sm:items-center gap-3">
+            <span class="bg-gold text-navy text-xs font-extrabold px-2.5 py-1 rounded-lg uppercase shrink-0 flex items-center gap-1">
+              <i class="fa-solid fa-thumbtack"></i> <span data-i18n="pinnedLabel">Pinned</span>
+            </span>
+          <div id="loginDemoHint" class="bg-gold/15 border border-gold/50 rounded-xl p-3 text-xs text-navy space-y-2">
+            <div>
+              <strong>Demo Login:</strong><br/>
+              Username: <code class="bg-white px-1.5 py-0.5 rounded font-bold">asifshah</code> &nbsp;|&nbsp;
+              Password: <code class="bg-white px-1.5 py-0.5 rounded font-bold">balochistan2026</code>
+            </div>
+            <button type="button" onclick="autoFillAdminLogin()" class="w-full bg-gold hover:bg-goldLight text-navy font-bold py-2 px-3 rounded-lg text-xs flex items-center justify-center gap-1.5 shadow-sm transition">
+              <i class="fa-solid fa-wand-magic-sparkles"></i> Auto-Fill Admin Login (1-Click)
+            </button>
+          </div>
+
+          <form onsubmit="handleAdminLogin(event)" class="space-y-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1" id="loginUserLabel">Username / Email</label>
+              <input id="adminUser" type="text" required placeholder="asifshah" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-navy" />
+            </div>
+            <h2 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold leading-tight" data-i18n="heroTitle">
+              Your Gateway to Scholarships, Admissions & Jobs in Balochistan
+            </h2>
+            <p class="text-slate-200 text-sm sm:text-base max-w-2xl" data-i18n="heroDesc">
+              Get verified, timely updates on BEEF & PEEF Scholarships, HEC Balochistan & FATA, University & Nursing Admissions, MDCAT/NCAT, Government Jobs, Merit Lists, and Past Papers.
+            </p>
+
+            <!-- Live Search Bar -->
+            <div class="pt-2 max-w-2xl">
+              <div class="relative flex items-center bg-white rounded-2xl shadow-xl overflow-hidden p-1.5">
+                <i class="fa-solid fa-magnifying-glass text-navy/60 text-lg px-3"></i>
+                <input id="searchInput" type="text" oninput="renderPosts()" placeholder="Search scholarships, jobs, MDCAT, nursing, BEEF..." class="w-full py-2.5 px-1 text-slate-800 text-sm sm:text-base outline-none bg-transparent" />
+                <button onclick="clearSearch()" id="clearSearchBtn" class="hidden text-slate-400 hover:text-crimson px-2">
+                  <i class="fa-solid fa-xmark"></i>
+                </button>
+                <button onclick="document.getElementById('posts').scrollIntoView({behavior:'smooth'})" class="bg-navy hover:bg-navyLight text-white font-semibold px-4 sm:px-6 py-2.5 rounded-xl text-sm transition shrink-0" data-i18n="searchBtn">
+                  Search
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Stats Card -->
+          <div class="lg:col-span-4">
+            <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-5 grid grid-cols-2 gap-4 text-center">
+              <div class="bg-navy/50 rounded-xl p-3.5 border border-gold/20">
+                <div id="statTotalPosts" class="text-2xl sm:text-3xl font-extrabold text-goldLight">0</div>
+                <div class="text-xs text-slate-200 mt-1" data-i18n="statPublished">Published Updates</div>
+              </div>
+              <div class="bg-navy/50 rounded-xl p-3.5 border border-gold/20">
+                <div class="text-2xl sm:text-3xl font-extrabold text-goldLight">12</div>
+                <div class="text-xs text-slate-200 mt-1" data-i18n="statCategories">Categories</div>
+              </div>
+              <div class="bg-navy/50 rounded-xl p-3.5 border border-gold/20 col-span-2 flex items-center justify-center gap-3">
+                <a href="https://whatsapp.com/channel/0029VbBDgRrJZg4Bymloxr1J" target="_blank" rel="noopener" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2.5 px-4 rounded-xl text-sm flex items-center justify-center gap-2 transition shadow">
+                  <i class="fa-brands fa-whatsapp text-lg"></i>
+                  <span data-i18n="joinWA">Join WhatsApp Channel</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12 Categories Grid Section -->
+    <section id="categories" class="max-w-7xl mx-auto px-4 py-10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+        <div>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-navy flex items-center gap-2">
+            <span class="w-1.5 h-7 bg-crimson rounded-full inline-block"></span>
+            <span data-i18n="categoriesTitle">Explore 12 Educational Categories</span>
+          </h3>
+          <p class="text-slate-600 text-sm mt-1" data-i18n="categoriesSub">Tap any category below to filter instant updates.</p>
+        </div>
+        <button onclick="selectCategory('All')" class="text-sm font-semibold text-crimson hover:underline self-start sm:self-auto" data-i18n="showAll">
+          Show All Updates
+        </button>
+      </div>
+
+      <!-- Horizontal Filter Chips (Mobile Friendly) + Grid -->
+      <div id="categoryGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- Latest Posts / Updates Section -->
+    <section id="posts" class="max-w-7xl mx-auto px-4 pb-14">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-5">
+        <div>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-navy flex items-center gap-2">
+            <span class="w-1.5 h-7 bg-gold rounded-full inline-block"></span>
+            <span id="activeCategoryHeading" data-i18n="latestUpdatesTitle">Latest Educational Updates</span>
+          </h3>
+        </div>
+        <div class="flex items-center gap-2 text-sm text-slate-600">
+          <span id="resultsCount" class="bg-navy/10 text-navy font-semibold px-3 py-1 rounded-full">0 posts</span>
+        </div>
+      </div>
+
+      <!-- Quick Scrollable Category Filter Bar -->
+      <div id="categoryChips" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-4">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Posts Grid -->
+      <div id="postsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="hidden text-center py-14 bg-white rounded-2xl border border-slate-200 shadow-sm">
+        <i class="fa-regular fa-folder-open text-5xl text-slate-300 mb-3"></i>
+        <h4 class="text-lg font-bold text-navy" data-i18n="noPostsTitle">No updates found</h4>
+        <p class="text-slate-500 text-sm mt-1" data-i18n="noPostsDesc">Try another search term or select a different category.</p>
+        <button onclick="selectCategory('All'); clearSearch();" class="mt-4 bg-navy text-white px-5 py-2 rounded-xl text-sm font-semibold hover:bg-navyLight">
+          <span data-i18n="resetFilters">Reset Filters</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="bg-white border-y border-slate-200 py-14 px-4">
+      <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-5">
+          <div class="bg-navy text-white rounded-3xl p-7 shadow-xl border-b-4 border-gold relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-crimson/40 rounded-full -mr-10 -mt-10 blur-xl"></div>
+            <div class="w-16 h-16 rounded-2xl bg-gold text-navy flex items-center justify-center text-3xl font-extrabold mb-4 shadow">
+              <i class="fa-solid fa-user-tie"></i>
+            </div>
+            <h4 class="text-xl font-extrabold text-goldLight">Asif Shah</h4>
+            <p class="text-sm text-slate-300 mb-4" data-i18n="founderRole">Founder – Balochistan Education Hub</p>
+            <div class="space-y-2.5 text-sm">
+              <a href="tel:03312880433" class="flex items-center gap-2.5 text-white hover:text-goldLight font-sans-force">
+                <i class="fa-solid fa-phone-volume text-gold"></i> 0331-2880433
+              </a>
+              <a href="https://whatsapp.com/channel/0029VbBDgRrJZg4Bymloxr1J" target="_blank" rel="noopener" class="flex items-center gap-2.5 text-white hover:text-goldLight">
+                <i class="fa-brands fa-whatsapp text-green-400"></i> <span data-i18n="waChannel">WhatsApp Channel</span>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-span-7 space-y-4">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-crimson bg-crimson/10 px-3 py-1 rounded-full" data-i18n="aboutBadge">About Our Mission</span>
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-navy" data-i18n="aboutTitle">Empowering Every Student Across Balochistan</h3>
+          <p class="text-slate-700 leading-relaxed text-sm sm:text-base" data-i18n="aboutText">
+            Balochistan Education Hub is an educational information platform founded by Asif Shah. Our mission is to provide students across Balochistan with reliable information about scholarships, admissions, government jobs, test preparation, and educational opportunities. Our goal is to ensure that no student misses an opportunity due to a lack of information or guidance.
+          </p>
+          <div class="grid sm:grid-cols-3 gap-3 pt-2">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+              <i class="fa-solid fa-shield-halved text-crimson text-xl mb-1.5"></i>
+              <h5 class="font-bold text-navy text-sm" data-i18n="featVerified">Verified Info</h5>
+              <p class="text-xs text-slate-600" data-i18n="featVerifiedDesc">Accurate deadlines & official links.</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+              <i class="fa-solid fa-mobile-screen-button text-navy text-xl mb-1.5"></i>
+              <h5 class="font-bold text-navy text-sm" data-i18n="featMobile">Mobile Friendly</h5>
+              <p class="text-xs text-slate-600" data-i18n="featMobileDesc">Built for fast access on Android.</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+              <i class="fa-solid fa-hand-holding-heart text-gold text-xl mb-1.5"></i>
+              <h5 class="font-bold text-navy text-sm" data-i18n="featFree">100% Free</h5>
+              <p class="text-xs text-slate-600" data-i18n="featFreeDesc">Free guidance & study notes.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer & Contact Section -->
+  <footer id="contact" class="bg-navy text-slate-200 pt-12 pb-6 px-4 border-t-4 border-gold">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-white/10">
+      <!-- Brand Info -->
+      <div class="space-y-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-gold text-navy flex items-center justify-center font-extrabold text-lg">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+          <h4 class="font-extrabold text-white text-base">BALOCHISTAN EDUCATION HUB</h4>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed" data-i18n="footerDesc">
+          Free educational portal founded by Asif Shah for Balochistan students. Hosted free on GitHub Pages with optional Supabase cloud integration.
+        </p>
+        <button onclick="openAdminModal()" class="inline-flex items-center gap-2 text-xs font-bold bg-white/10 hover:bg-gold hover:text-navy text-goldLight px-3.5 py-2 rounded-xl border border-gold/40 transition">
+          <i class="fa-solid fa-lock"></i> <span data-i18n="adminLoginLink">Admin Dashboard Login</span>
+        </button>
+      </div>
+
+      <!-- Quick Categories -->
+      <div>
+        <h5 class="font-bold text-goldLight mb-3 text-sm uppercase tracking-wide" data-i18n="quickLinks">Quick Categories</h5>
+        <ul class="grid grid-cols-2 gap-2 text-xs sm:text-sm">
+          <li><a href="#posts" onclick="selectCategory('Scholarships')" class="hover:text-goldLight">Scholarships</a></li>
+          <li><a href="#posts" onclick="selectCategory('University Admissions')" class="hover:text-goldLight">University Admissions</a></li>
+          <li><a href="#posts" onclick="selectCategory('Nursing Admissions')" class="hover:text-goldLight">Nursing Admissions</a></li>
+          <li><a href="#posts" onclick="selectCategory('Government Jobs')" class="hover:text-goldLight">Government Jobs</a></li>
+          <li><a href="#posts" onclick="selectCategory('MDCAT and NCAT')" class="hover:text-goldLight">MDCAT & NCAT</a></li>
+          <li><a href="#posts" onclick="selectCategory('BEEF and PEEF Scholarships')" class="hover:text-goldLight">BEEF & PEEF</a></li>
+          <li><a href="#posts" onclick="selectCategory('Past Papers and MCQs')" class="hover:text-goldLight">Past Papers</a></li>
+          <li><a href="#posts" onclick="selectCategory('Merit Lists')" class="hover:text-goldLight">Merit Lists</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact Details -->
+      <div class="space-y-3">
+        <h5 class="font-bold text-goldLight text-sm uppercase tracking-wide" data-i18n="contactTitle">Contact Information</h5>
+        <p class="text-sm"><strong class="text-white" data-i18n="founderLabel">Founder:</strong> Asif Shah</p>
+        <div class="flex flex-col gap-2">
+          <a href="tel:03312880433" class="inline-flex items-center gap-2 text-sm hover:text-goldLight font-sans-force">
+            <i class="fa-solid fa-phone text-gold"></i> 0331-2880433
+          </a>
+          <a href="https://wa.me/923312880433" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-sm hover:text-green-300 font-sans-force">
+            <i class="fa-brands fa-whatsapp text-green-400 text-base"></i> WhatsApp Direct: 0331-2880433
+          </a>
+          <a href="https://whatsapp.com/channel/0029VbBDgRrJZg4Bymloxr1J" target="_blank" rel="noopener" class="mt-1 inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white font-bold text-xs sm:text-sm py-2.5 px-4 rounded-xl transition">
+            <i class="fa-brands fa-whatsapp text-lg"></i> <span data-i18n="followChannel">Follow WhatsApp Channel</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto pt-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+      <p>© <span id="year"></span> BALOCHISTAN EDUCATION HUB – ASIF SHAH. All rights reserved.</p>
+      <p>Made with ❤️ for the Students of Balochistan</p>
+    </div>
+  </footer>
+
+  <!-- ===================== POST DETAILS MODAL ===================== -->
+  <div id="postModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border-t-4 border-crimson animate-fade">
+      <div class="sticky top-0 bg-white border-b border-slate-200 px-5 py-3.5 flex items-center justify-between z-10">
+        <span id="modalCategoryBadge" class="bg-navy text-goldLight text-xs font-bold px-3 py-1 rounded-full"></span>
+        <button onclick="closePostModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-crimson hover:text-white flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="p-5 sm:p-6 space-y-4">
+        <img id="modalImage" src="" alt="Poster" class="hidden w-full max-h-72 object-cover rounded-2xl border border-slate-200" />
+        <div class="flex flex-wrap items-center gap-3 text-xs text-slate-500">
+          <span class="flex items-center gap-1"><i class="fa-regular fa-calendar text-crimson"></i> <span id="modalDate"></span></span>
+          <span id="modalPinnedTag" class="hidden bg-gold/20 text-navy font-bold px-2.5 py-0.5 rounded-full">
+            <i class="fa-solid fa-thumbtack me-1"></i> Pinned
+          </span>
+        </div>
+        <h3 id="modalTitle" class="text-xl sm:text-2xl font-extrabold text-navy"></h3>
+        <div id="modalDesc" class="text-slate-700 text-sm sm:text-base whitespace-pre-line leading-relaxed"></div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap gap-3 pt-4 border-t border-slate-200">
+          <a id="modalApplyBtn" href="#" target="_blank" rel="noopener" class="hidden bg-crimson hover:bg-crimsonLight text-white font-bold px-5 py-2.5 rounded-xl text-sm flex items-center gap-2 shadow transition">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> <span data-i18n="applyNow">Apply / Open Link</span>
+          </a>
+          <a id="modalPdfBtn" href="#" target="_blank" rel="noopener" class="hidden bg-navy hover:bg-navyLight text-white font-bold px-5 py-2.5 rounded-xl text-sm flex items-center gap-2 shadow transition">
+            <i class="fa-solid fa-file-pdf text-goldLight"></i> <span data-i18n="downloadPdf">View / Download PDF</span>
+          </a>
+          <button onclick="shareCurrentPost()" class="bg-green-600 hover:bg-green-700 text-white font-bold px-5 py-2.5 rounded-xl text-sm flex items-center gap-2 shadow transition">
+            <i class="fa-brands fa-whatsapp"></i> <span data-i18n="shareWA">Share</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== ADMIN DASHBOARD MODAL ===================== -->
+  <div id="adminModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+    <div class="bg-white rounded-3xl max-w-5xl w-full max-h-[94vh] flex flex-col overflow-hidden shadow-2xl border-2 border-gold">
+      <!-- Admin Header -->
+      <div class="bg-navy text-white px-5 py-3.5 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gold text-navy flex items-center justify-center font-bold">
+            <i class="fa-solid fa-user-shield"></i>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-sm sm:text-base">Admin Dashboard</h3>
+            <p class="text-[11px] text-goldLight" id="adminStatusSub">Balochistan Education Hub – Asif Shah</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="adminLogoutBtn" onclick="adminLogout()" class="hidden text-xs bg-crimson hover:bg-crimsonLight px-3 py-1.5 rounded-lg font-semibold">
+            <i class="fa-solid fa-right-from-bracket me-1"></i> Logout
+          </button>
+          <button onclick="closeAdminModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-crimson flex items-center justify-center transition">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Admin Login Screen -->
+      <div id="adminLoginView" class="p-6 sm:p-10 overflow-y-auto flex-1 flex items-center justify-center bg-slate-50">
+        <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-lg border border-slate-200 max-w-md w-full space-y-4">
+          <div class="text-center">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-navy text-gold flex items-center justify-center text-2xl mb-3">
+              <i class="fa-solid fa-lock"></i>
+            </div>
+            <h4 class="text-xl font-extrabold text-navy">Admin Login</h4>
+            <p class="text-xs text-slate-500 mt-1">Manage scholarships, admissions, jobs & announcements from your mobile phone.</p>
+          </div>
+
+          <div id="loginDemoHint" class="bg-gold/15 border border-gold/50 rounded-xl p-3 text-xs text-navy">
+            <strong>Demo Login:</strong><br/>
+            Username: <code class="bg-white px-1.5 py-0.5 rounded font-bold">admin</code> &nbsp;|&nbsp;
+            Password: <code class="bg-white px-1.5 py-0.5 rounded font-bold">balochistan2026</code>
+          </div>
+
+          <form onsubmit="handleAdminLogin(event)" class="space-y-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1" id="loginUserLabel">Username / Email</label>
+              <input id="adminUser" type="text" required placeholder="admin" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-navy" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Password</label>
+              <input id="adminPass" type="password" required placeholder="••••••••" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-navy" />
+            </div>
+            <button type="submit" class="w-full bg-navy hover:bg-navyLight text-white font-bold py-2.5 rounded-xl text-sm shadow transition">
+              <i class="fa-solid fa-right-to-bracket me-1.5"></i> Sign In to Dashboard
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Admin Main Dashboard View -->
+      <div id="adminDashboardView" class="hidden flex-1 flex flex-col overflow-hidden bg-slate-50">
+        <!-- Admin Tabs -->
+        <div class="bg-white border-b border-slate-200 px-4 flex items-center gap-2 overflow-x-auto no-scrollbar shrink-0">
+          <button onclick="switchAdminTab('manage')" id="tabManage" class="admin-tab px-4 py-3 text-xs sm:text-sm font-bold border-b-2 border-crimson text-crimson whitespace-nowrap">
+            <i class="fa-solid fa-list-check me-1"></i> Manage Posts
+          </button>
+          <button onclick="switchAdminTab('editor')" id="tabEditor" class="admin-tab px-4 py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-600 hover:text-navy whitespace-nowrap">
+            <i class="fa-solid fa-plus-circle me-1"></i> Add / Edit Post
+          </button>
+          <button onclick="switchAdminTab('supabase')" id="tabSupabase" class="admin-tab px-4 py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-600 hover:text-navy whitespace-nowrap">
+            <i class="fa-solid fa-database me-1"></i> Supabase Config
+          </button>
+          <button onclick="switchAdminTab('guide')" id="tabGuide" class="admin-tab px-4 py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-600 hover:text-navy whitespace-nowrap">
+            <i class="fa-solid fa-book-open me-1"></i> Setup Guide
+          </button>
+        </div>
+
+        <!-- Tab Content Scroll Area -->
+        <div class="p-4 sm:p-6 overflow-y-auto flex-1">
+
+          <!-- TAB 1: Manage Posts -->
+          <div id="adminPanelManage" class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h4 class="font-extrabold text-navy text-lg">All Posts (<span id="adminTotalCount">0</span>)</h4>
+                <p class="text-xs text-slate-500">Published posts appear live on the homepage immediately.</p>
+              </div>
+              <button onclick="openNewPostEditor()" class="bg-crimson hover:bg-crimsonLight text-white font-bold px-4 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-1.5 shadow">
+                <i class="fa-solid fa-plus"></i> New Post
+              </button>
+            </div>
+            <div id="adminPostsList" class="space-y-3">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- TAB 2: Add / Edit Post Form -->
+          <div id="adminPanelEditor" class="hidden">
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm max-w-3xl mx-auto">
+              <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
+                <h4 id="editorHeading" class="font-extrabold text-navy text-lg">Add New Post</h4>
+                <button onclick="switchAdminTab('manage')" class="text-xs text-slate-500 hover:text-crimson font-semibold">Cancel</button>
+              </div>
+              <form id="postForm" onsubmit="savePost(event)" class="space-y-4">
+                <input type="hidden" id="editPostId" />
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Post Title (English) *</label>
+                    <input id="postTitleEn" type="text" required placeholder="e.g., BEEF Scholarship 2026 Apply Online" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm outline-none focus:border-navy" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Post Title (Urdu - Optional)</label>
+                    <input id="postTitleUr" type="text" dir="rtl" placeholder="بیف اسکالرشپ 2026 اپلائی کریں" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm outline-none focus:border-navy" />
+                  </div>
+                </div>
+
+                <div class="grid sm:grid-cols-3 gap-4">
+                  <div class="sm:col-span-2">
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Category *</label>
+                    <select id="postCategory" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm outline-none focus:border-navy bg-white"></select>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Publication Date *</label>
+                    <input id="postDate" type="date" required class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm outline-none focus:border-navy" />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Description / Details *</label>
+                  <textarea id="postDesc" rows="4" required placeholder="Write eligibility, last date, required documents, and how to apply..." class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm outline-none focus:border-navy"></textarea>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">External Application Link</label>
+                    <input id="postLink" type="url" placeholder="https://example.gov.pk/apply" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm outline-none focus:border-navy" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">PDF / Notes URL</label>
+                    <input id="postPdf" type="url" placeholder="https://drive.google.com/..." class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm outline-none focus:border-navy" />
+                  </div>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Upload Poster Image (optional)</label>
+                    <input id="postImageFile" type="file" accept="image/*" onchange="previewPostImage(event)" class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-navy file:text-white file:font-semibold" />
+                    <input type="hidden" id="postImageData" />
+                    <img id="postImagePreview" class="hidden mt-2 h-28 rounded-xl border border-slate-200 object-cover" />
+                  </div>
+                  <div class="flex flex-col justify-center space-y-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
+                    <label class="flex items-center gap-2 text-sm font-semibold text-navy cursor-pointer">
+                      <input id="postPinned" type="checkbox" class="w-4 h-4 accent-crimson" />
+                      <span><i class="fa-solid fa-thumbtack text-crimson me-1"></i> Pin to Homepage Banner</span>
+                    </label>
+                    <div class="flex items-center gap-4 text-sm">
+                      <label class="flex items-center gap-1.5 cursor-pointer">
+                        <input type="radio" name="postStatus" value="published" checked class="accent-navy" /> Published
+                      </label>
+                      <label class="flex items-center gap-1.5 cursor-pointer">
+                        <input type="radio" name="postStatus" value="draft" class="accent-navy" /> Save as Draft
+                      </label>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap gap-3 pt-2">
+                  <button type="submit" class="bg-navy hover:bg-navyLight text-white font-bold px-6 py-2.5 rounded-xl text-sm shadow flex items-center gap-2">
+                    <i class="fa-solid fa-floppy-disk"></i> Save Post
+                  </button>
+                  <button type="button" onclick="resetPostForm()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold px-4 py-2.5 rounded-xl text-sm">
+                    Clear Form
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- TAB 3: Supabase Cloud Config -->
+          <div id="adminPanelSupabase" class="hidden">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm max-w-2xl mx-auto space-y-4">
+              <div>
+                <h4 class="font-extrabold text-navy text-lg flex items-center gap-2">
+                  <i class="fa-solid fa-cloud text-crimson"></i> Live Supabase Database Connector
+                </h4>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                  Paste your free Supabase Project URL and <strong>Anon Public Key</strong> to switch from local demo storage to a live cloud database with real-time publishing across all phones and computers. <em>Never paste your secret service_role key here.</em>
+                </p>
+              </div>
+              <div class="space-y-3">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Supabase Project URL</label>
+                  <input id="sbUrl" type="url" placeholder="https://xxxxxxxxxxxx.supabase.co" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm outline-none focus:border-navy font-mono" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Supabase Anon Public Key</label>
+                  <input id="sbKey" type="text" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm outline-none focus:border-navy font-mono" />
+                </div>
+                <div class="flex flex-wrap gap-3 pt-1">
+                  <button onclick="saveSupabaseConfig()" class="bg-navy hover:bg-navyLight text-white font-bold px-5 py-2.5 rounded-xl text-sm shadow">
+                    <i class="fa-solid fa-plug me-1.5"></i> Save & Connect Supabase
+                  </button>
+                  <button onclick="clearSupabaseConfig()" class="bg-crimson/10 hover:bg-crimson/20 text-crimson font-bold px-4 py-2.5 rounded-xl text-sm">
+                    Disconnect (Use Local Mode)
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 4: Setup Guide (GitHub Pages + Supabase SQL) -->
+          <div id="adminPanelGuide" class="hidden space-y-5 max-w-3xl mx-auto">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+              <h4 class="font-extrabold text-navy text-lg">1. Free Hosting on GitHub Pages (5 Minutes)</h4>
+              <ol class="list-decimal list-inside text-xs sm:text-sm text-slate-700 space-y-1.5">
+                <li>Create a free account on <strong>github.com</strong>.</li>
+                <li>Create a new public repository named <code class="bg-slate-100 px-1.5 rounded">balochistan-education-hub</code>.</li>
+                <li>Upload this single file renamed as <code class="bg-slate-100 px-1.5 rounded">index.html</code>.</li>
+                <li>Go to <strong>Settings → Pages → Build and deployment</strong>, select branch <strong>main</strong> and save.</li>
+                <li>Your free live URL will be ready at: <code class="bg-slate-100 px-1.5 rounded">https://YOUR-USERNAME.github.io/balochistan-education-hub/</code></li>
+              </ol>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+              <div class="flex items-center justify-between">
+                <h4 class="font-extrabold text-navy text-lg">2. Free Supabase SQL Schema (Copy & Run)</h4>
+                <button onclick="copySqlSchema()" class="bg-gold hover:bg-goldLight text-navy font-bold text-xs px-3 py-1.5 rounded-lg flex items-center gap-1">
+                  <i class="fa-regular fa-copy"></i> Copy SQL
+                </button>
+              </div>
+              <p class="text-xs text-slate-600">Open your free Supabase project → <strong>SQL Editor</strong> → paste & run this query, then create a public storage bucket named <code class="bg-slate-100 px-1 rounded">uploads</code> and an admin user in <strong>Authentication → Users</strong>.</p>
+              <pre id="sqlSchemaCode" class="bg-navy text-goldLight text-[11px] sm:text-xs p-4 rounded-xl overflow-x-auto leading-relaxed">create table if not exists public.posts (
+  id uuid default gen_random_uuid() primary key,
+  title_en text not null,
+  title_ur text default '',
+  category text not null,
+  description text not null,
+  date date default current_date,
+  link text default '',
+  pdf_url text default '',
+  image_url text default '',
+  pinned boolean default false,
+  status text default 'published',
+  created_at timestamp with time zone default now()
+);
+
+alter table public.posts enable row level security;
+
+create policy "Public read published posts"
+  on public.posts for select using (status = 'published');
+
+create policy "Authenticated admin full access"
+  on public.posts for all using (auth.role() = 'authenticated');</pre>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== FLOATING AI STUDENT ASSISTANT ===================== -->
+  <div class="fixed bottom-4 right-4 z-40">
+    <!-- Chat Window -->
+    <div id="aiChatWindow" class="hidden mb-3 w-[90vw] sm:w-96 bg-white rounded-3xl shadow-2xl border-2 border-navy overflow-hidden flex flex-col max-h-[70vh] animate-fade">
+      <div class="bg-navy text-white px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-full bg-gold text-navy flex items-center justify-center font-bold">
+            <i class="fa-solid fa-robot"></i>
+          </div>
+          <div class="leading-tight">
+            <h4 class="font-bold text-sm">AI Student Assistant</h4>
+            <p class="text-[10px] text-goldLight">Demo / Setup Ready • Urdu & English</p>
+          </div>
+        </div>
+        <button onclick="toggleAiChat()" class="text-white/80 hover:text-goldLight">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+      <div id="aiMessages" class="p-4 space-y-3 overflow-y-auto flex-1 bg-slate-50 text-sm max-h-80">
+        <div class="bg-white border border-slate-200 rounded-2xl p-3 text-slate-700 shadow-sm">
+          Assalam-o-Alaikum! I am the <strong>Balochistan Education Hub AI Assistant</strong> (Demo Mode). Ask me in English or Urdu about <strong>BEEF, PEEF, HEC Balochistan, Nursing, MDCAT, Jobs,</strong> or <strong>Documents</strong>!
+        </div>
+      </div>
+      <div class="p-2.5 bg-white border-t border-slate-200">
+        <form onsubmit="sendAiMessage(event)" class="flex items-center gap-2">
+          <input id="aiInput" type="text" placeholder="Ask about scholarships, jobs..." class="flex-1 border border-slate-300 rounded-xl px-3 py-2 text-xs sm:text-sm outline-none focus:border-navy" />
+          <button type="submit" class="bg-crimson hover:bg-crimsonLight text-white w-9 h-9 rounded-xl flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-paper-plane text-xs"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Floating Toggle Button -->
+    <button onclick="toggleAiChat()" aria-label="AI Assistant" class="ml-auto flex items-center gap-2 bg-crimson hover:bg-crimsonLight text-white font-bold px-4 py-3 rounded-full shadow-2xl border-2 border-gold transition transform hover:scale-105">
+      <i class="fa-solid fa-robot text-lg text-goldLight"></i>
+      <span class="text-xs sm:text-sm hidden sm:inline">AI Assistant</span>
+    </button>
+  </div>
+
+  <!-- ===================== APPLICATION SCRIPT ===================== -->
+  <script>
+    // ---------- 1. Categories & Translations ----------
+    const CATEGORIES = [
+      { id: 'Scholarships', ur: 'اسکالرشپس', icon: 'fa-award', color: 'text-amber-600' },
+      { id: 'University Admissions', ur: 'یونیورسٹی داخلے', icon: 'fa-building-columns', color: 'text-navy' },
+      { id: 'Nursing Admissions', ur: 'نرسنگ داخلے', icon: 'fa-user-nurse', color: 'text-crimson' },
+      { id: 'Government Jobs', ur: 'سرکاری نوکریاں', icon: 'fa-briefcase', color: 'text-emerald-700' },
+      { id: 'MDCAT and NCAT', ur: 'ایم ڈی کیٹ / این کیٹ', icon: 'fa-stethoscope', color: 'text-red-600' },
+      { id: 'HEC Balochistan and FATA Scholarships', ur: 'ایچ ای سی بلوچستان و فاٹا', icon: 'fa-graduation-cap', color: 'text-indigo-700' },
+      { id: 'BEEF and PEEF Scholarships', ur: 'بیف اور پیف اسکالرشپس', icon: 'fa-hand-holding-dollar', color: 'text-yellow-700' },
+      { id: 'Test Preparation Notes', ur: 'ٹیسٹ کی تیاری کے نوٹس', icon: 'fa-book-open', color: 'text-sky-700' },
+      { id: 'Past Papers and MCQs', ur: 'ماضی کے پیپرز / ایم سی کیوز', icon: 'fa-file-lines', color: 'text-slate-700' },
+      { id: 'Merit Lists', ur: 'میرٹ لسٹیں', icon: 'fa-list-ol', color: 'text-purple-700' },
+      { id: 'Results and Announcements', ur: 'نتائج اور اعلانات', icon: 'fa-bullhorn', color: 'text-orange-600' },
+      { id: 'Online Application Guidance', ur: 'آن لائن اپلائی رہنمائی', icon: 'fa-laptop-code', color: 'text-teal-700' }
+    ];
+
+    const I18N = {
+      en: {
+        waChannel: 'WhatsApp Channel',
+        brandTitle: 'BALOCHISTAN EDUCATION HUB',
+        brandSubtitle: 'Founded by Asif Shah • Portal',
+        navHome: 'Home', navCategories: 'Categories', navUpdates: 'Latest Updates', navAbout: 'About Us', navContact: 'Contact',
+        navAdmin: 'Admin Panel', adminShort: 'Admin',
+        pinnedLabel: 'Pinned', viewDetails: 'View Details',
+        heroBadge: "Balochistan's Trusted Educational Portal",
+        heroTitle: 'Your Gateway to Scholarships, Admissions & Jobs in Balochistan',
+        heroDesc: 'Get verified, timely updates on BEEF & PEEF Scholarships, HEC Balochistan & FATA, University & Nursing Admissions, MDCAT/NCAT, Government Jobs, Merit Lists, and Past Papers.',
+        searchBtn: 'Search', statPublished: 'Published Updates', statCategories: 'Categories',
+        joinWA: 'Join WhatsApp Channel',
+        categoriesTitle: 'Explore 12 Educational Categories',
+        categoriesSub: 'Tap any category below to filter instant updates.',
+        showAll: 'Show All Updates',
+        latestUpdatesTitle: 'Latest Educational Updates',
+        noPostsTitle: 'No updates found', noPostsDesc: 'Try another search term or select a different category.',
+        resetFilters: 'Reset Filters',
+        founderRole: 'Founder – Balochistan Education Hub',
+        aboutBadge: 'About Our Mission',
+        aboutTitle: 'Empowering Every Student Across Balochistan',
+        aboutText: 'Balochistan Education Hub is an educational information platform founded by Asif Shah. Our mission is to provide students across Balochistan with reliable information about scholarships, admissions, government jobs, test preparation, and educational opportunities. Our goal is to ensure that no student misses an opportunity due to a lack of information or guidance.',
+        featVerified: 'Verified Info', featVerifiedDesc: 'Accurate deadlines & official links.',
+        featMobile: 'Mobile Friendly', featMobileDesc: 'Built for fast access on Android.',
+        featFree: '100% Free', featFreeDesc: 'Free guidance & study notes.',
+        footerDesc: 'Free educational portal founded by Asif Shah for Balochistan students. Hosted free on GitHub Pages with optional Supabase cloud integration.',
+        adminLoginLink: 'Admin Dashboard Login', quickLinks: 'Quick Categories', contactTitle: 'Contact Information',
+        founderLabel: 'Founder:', followChannel: 'Follow WhatsApp Channel',
+        applyNow: 'Apply / Open Link', downloadPdf: 'View / Download PDF', shareWA: 'Share'
+      },
+      ur: {
+        waChannel: 'واٹس ایپ چینل',
+        brandTitle: 'بلوچستان ایجوکیشن حب',
+        brandSubtitle: 'بانی: آصف شاہ • تعلیمی پورٹل',
+        navHome: 'ہوم', navCategories: 'کیٹیگریز', navUpdates: 'تازہ اپڈیٹس', navAbout: 'ہمارے بارے میں', navContact: 'رابطہ',
+        navAdmin: 'ایڈمن پینل', adminShort: 'ایڈمن',
+        pinnedLabel: 'اہم اعلان', viewDetails: 'تفصیل دیکھیں',
+        heroBadge: 'بلوچستان کا قابلِ اعتماد تعلیمی پورٹل',
+        heroTitle: 'بلوچستان کے طلبہ کے لیے اسکالرشپس، داخلوں اور سرکاری نوکریوں کی مکمل رہنمائی',
+        heroDesc: 'بیف، پیف، ایچ ای سی بلوچستان و فاٹا اسکالرشپس، یونیورسٹی و نرسنگ داخلے، ایم ڈی کیٹ، سرکاری نوکریاں، میرٹ لسٹیں اور ماضی کے پیپرز کی تازہ معلومات۔',
+        searchBtn: 'تلاش', statPublished: 'شائع شدہ پوسٹس', statCategories: 'کیٹیگریز',
+        joinWA: 'واٹس ایپ چینل جوائن کریں',
+        categoriesTitle: '12 تعلیمی کیٹیگریز دیکھیں',
+        categoriesSub: 'فوری فلٹر کے لیے کسی بھی کیٹیگری پر کلک کریں۔',
+        showAll: 'تمام پوسٹس دیکھیں',
+        latestUpdatesTitle: 'تازہ ترین تعلیمی اپڈیٹس',
+        noPostsTitle: 'کوئی پوسٹ نہیں ملی', noPostsDesc: 'کوئی اور لفظ تلاش کریں یا دوسری کیٹیگری منتخب کریں۔',
+        resetFilters: 'فلٹرز صاف کریں',
+        founderRole: 'بانی – بلوچستان ایجوکیشن حب',
+        aboutBadge: 'ہمارا مشن',
+        aboutTitle: 'بلوچستان کے ہر طالب علم کی تعلیمی رہنمائی',
+        aboutText: 'بلوچستان ایجوکیشن حب آصف شاہ کا قائم کردہ ایک تعلیمی معلوماتی پلیٹ فارم ہے۔ ہمارا مشن بلوچستان بھر کے طلبہ کو اسکالرشپس، داخلوں، سرکاری نوکریوں، ٹیسٹ کی تیاری اور تعلیمی مواقع کے بارے میں مستند معلومات فراہم کرنا ہے۔',
+        featVerified: 'مستند معلومات', featVerifiedDesc: 'آخری تاریخ اور آفیشل لنکس۔',
+        featMobile: 'موبائل فرینڈلی', featMobileDesc: 'اینڈرائیڈ فون پر تیز رسائی۔',
+        featFree: '100% مفت', featFreeDesc: 'مفت رہنمائی اور نوٹس۔',
+        footerDesc: 'بلوچستان کے طلبہ کے لیے آصف شاہ کا مفت تعلیمی پورٹل۔',
+        adminLoginLink: 'ایڈمن ڈیش بورڈ لاگ ان', quickLinks: 'فوری لنکس', contactTitle: 'رابطے کی معلومات',
+        founderLabel: 'بانی:', followChannel: 'واٹس ایپ چینل فالو کریں',
+        applyNow: 'آن لائن اپلائی کریں', downloadPdf: 'پی ڈی ایف دیکھیں / ڈاؤن لوڈ', shareWA: 'شیئر کریں'
+      }
+    };
+
+    // ---------- 2. Default Seed Posts ----------
+    const SEED_POSTS = [
+      {
+        id: 'seed-1',
+        title_en: 'BEEF & PEEF Scholarship 2026 – Online Applications Open',
+        title_ur: 'بیف اور پیف اسکالرشپ 2026 – آن لائن اپلائی شروع',
+        category: 'BEEF and PEEF Scholarships',
+        description: 'Balochistan Education Endowment Fund (BEEF) has invited applications from talented and needy students of Balochistan for Matric, Intermediate, BS, and Master programs.\n\nRequired Documents:\n• Student CNIC / B-Form\n• Local / Domicile Certificate of Balochistan\n• Previous DMC / Result Card\n• Father Income Certificate\n• Bonafide Certificate from Institute',
+        date: '2026-12-20',
+        link: 'https://beef.org.pk/',
+        pdf_url: '',
+        image_url: '',
+        pinned: true,
+        status: 'published'
+      },
+      {
+        id: 'seed-2',
+        title_en: 'HEC Balochistan & FATA Undergraduate Scholarship Batch-IV',
+        title_ur: 'ایچ ای سی بلوچستان اور فاٹا انڈرگریجویٹ اسکالرشپ',
+        category: 'HEC Balochistan and FATA Scholarships',
+        description: 'Higher Education Commission (HEC) offers fully funded undergraduate scholarships for students belonging to Balochistan and merged districts of FATA. Apply online through the HEC portal before the deadline.',
+        date: '2026-12-18',
+        link: 'https://scholarship.hec.gov.pk/',
+        pdf_url: '',
+        image_url: '',
+        pinned: false,
+        status: 'published'
+      },
+      {
+        id: 'seed-3',
+        title_en: 'BS Nursing (4-Year) Admissions in Balochistan Nursing Colleges',
+        title_ur: 'بلوچستان نرسنگ کالجز میں بی ایس نرسنگ کے داخلے',
+        category: 'Nursing Admissions',
+        description: 'Admissions are open for Male and Female candidates with FSc Pre-Medical (minimum 50% marks) and Balochistan Domicile. Monthly stipend is provided during training.',
+        date: '2026-12-15',
+        link: 'https://whatsapp.com/channel/0029VbBDgRrJZg4Bymloxr1J',
+        pdf_url: '',
+        image_url: '',
+        pinned: false,
+        status: 'published'
+      },
+      {
+        id: 'seed-4',
+        title_en: 'BPSC & QESCO Government Jobs in Balochistan 2026',
+        title_ur: 'بلوچستان میں سرکاری نوکریاں – بی پی ایس سی و کیسکو',
+        category: 'Government Jobs',
+        description: 'Multiple BPS-11 to BPS-17 vacancies announced for Balochistan domicile holders. Check eligibility criteria, syllabus, and online challan procedure before submitting your application.',
+        date: '2026-12-12',
+        link: 'https://bpsc.gob.pk/',
+        pdf_url: '',
+        image_url: '',
+        pinned: false,
+        status: 'published'
+      },
+      {
+        id: 'seed-5',
+        title_en: 'MDCAT & NCAT Preparation Notes + Past MCQs (PDF)',
+        title_ur: 'ایم ڈی کیٹ اور این کیٹ تیاری کے نوٹس و ماضی کے ایم سی کیوز',
+        category: 'MDCAT and NCAT',
+        description: 'Free high-yield Biology, Chemistry, Physics, and English MCQs compiled for Balochistan medical and engineering entry test aspirants.',
+        date: '2026-12-10',
+        link: '',
+        pdf_url: 'https://whatsapp.com/channel/0029VbBDgRrJZg4Bymloxr1J',
+        image_url: '',
+        pinned: false,
+        status: 'published'
+      },
+      {
+        id: 'seed-6',
+        title_en: 'University of Balochistan (UoB) & BUITEMS Spring Admissions',
+        title_ur: 'بلوچستان یونیورسٹی اور بیوٹمز میں داخلے شروع',
+        category: 'University Admissions',
+        description: 'Undergraduate and postgraduate admissions open in Computer Science, Business, Education, Law, and Social Sciences. Apply online through official university portals.',
+        date: '2026-12-08',
+        link: 'https://www.buitms.edu.pk/',
+        pdf_url: '',
+        image_url: '',
+        pinned: false,
+        status: 'published'
+      }
+    ];
+
+    // ---------- 3. App State ----------
+    const LS_POSTS_KEY = 'beh_posts_v1';
+    const LS_SB_KEY = 'beh_supabase_config_v1';
+    let currentLang = 'en';
+    let selectedCategory = 'All';
+    let posts = [];
+    let activePost = null;
+    let supabaseClient = null;
+    let isAdminLoggedIn = false;
+
+    // ---------- 4. Init ----------
+    document.addEventListener('DOMContentLoaded', async () => {
+      document.getElementById('year').textContent = new Date().getFullYear();
+      populateCategoryDropdown();
+      initSupabaseIfConfigured();
+      await loadPosts();
+      renderCategories();
+      renderPosts();
+      updatePinnedBanner();
+      document.getElementById('postDate').value = new Date().toISOString().split('T')[0];
+    });
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const colors = {
+        success: 'bg-emerald-700 text-white border-emerald-400',
+        error: 'bg-crimson text-white border-red-300',
+        info: 'bg-navy text-white border-gold'
+      };
+      const el = document.createElement('div');
+      el.className = `toast-item border-l-4 rounded-xl px-4 py-3 shadow-xl text-xs sm:text-sm font-medium flex items-center justify-between gap-2 animate-fade ${colors[type] || colors.info}`;
+      el.innerHTML = `<span>${message}</span><button onclick="this.parentElement.remove()" class="opacity-70 hover:opacity-100"><i class="fa-solid fa-xmark"></i></button>`;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 4000);
+    }
+
+    // ---------- 5. Language Toggle ----------
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'ur' : 'en';
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === 'ur' ? 'rtl' : 'ltr';
+      document.getElementById('langToggleLabel').textContent = currentLang === 'en' ? 'اردو' : 'English';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (I18N[currentLang][key]) el.textContent = I18N[currentLang][key];
+      });
+      renderCategories();
+      renderPosts();
+      updatePinnedBanner();
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+
+    // ---------- 6. Supabase Optional Connector ----------
+    function initSupabaseIfConfigured() {
+      try {
+        const raw = localStorage.getItem(LS_SB_KEY);
+        if (!raw) return;
+        const cfg = JSON.parse(raw);
+        if (cfg.url && cfg.key && window.supabase) {
+          supabaseClient = window.supabase.createClient(cfg.url, cfg.key);
+          document.getElementById('sbUrl').value = cfg.url;
+          document.getElementById('sbKey').value = cfg.key;
+          const badge = document.getElementById('dbModeBadge');
+          badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-green-400"></span><span>Supabase Live</span>`;
+          document.getElementById('loginDemoHint').classList.add('hidden');
+          document.getElementById('loginUserLabel').textContent = 'Admin Email (Supabase Auth)';
+        }
+      } catch (e) {
+        console.warn('Supabase init error:', e);
+        supabaseClient = null;
+      }
+    }
+
+    async function saveSupabaseConfig() {
+      const url = document.getElementById('sbUrl').value.trim();
+      const key = document.getElementById('sbKey').value.trim();
+      if (!url || !key) return showToast('Please enter both Supabase URL and Anon Key.', 'error');
+      localStorage.setItem(LS_SB_KEY, JSON.stringify({ url, key }));
+      initSupabaseIfConfigured();
+      showToast('Supabase configuration saved! Reloading posts...', 'success');
+      await loadPosts();
+      renderPosts();
+      updatePinnedBanner();
+    }
+
+    async function clearSupabaseConfig() {
+      localStorage.removeItem(LS_SB_KEY);
+      supabaseClient = null;
+      document.getElementById('sbUrl').value = '';
+      document.getElementById('sbKey').value = '';
+      document.getElementById('dbModeBadge').innerHTML = `<span class="w-2 h-2 rounded-full bg-gold"></span><span>Local Storage Mode</span>`;
+      document.getElementById('loginDemoHint').classList.remove('hidden');
+      showToast('Switched back to Local Storage Mode.', 'info');
+      await loadPosts();
+      renderPosts();
+      updatePinnedBanner();
+    }
+
+    // ---------- 7. Data Loading & Saving ----------
+    async function loadPosts() {
+      if (supabaseClient) {
+        try {
+          const { data, error } = await supabaseClient.from('posts').select('*').order('created_at', { ascending: false });
+          if (error) throw error;
+          posts = data || [];
+          return;
+        } catch (err) {
+          showToast('Supabase fetch error, showing local posts.', 'error');
+        }
+      }
+      try {
+        const stored = localStorage.getItem(LS_POSTS_KEY);
+        posts = stored ? JSON.parse(stored) : [...SEED_POSTS];
+        if (!stored) localStorage.setItem(LS_POSTS_KEY, JSON.stringify(posts));
+      } catch (e) {
+        posts = [...SEED_POSTS];
+      }
+    }
+
+    function persistLocalPosts() {
+      localStorage.setItem(LS_POSTS_KEY, JSON.stringify(posts));
+    }
+
+    // ---------- 8. Public Rendering ----------
+    function renderCategories() {
+      const grid = document.getElementById('categoryGrid');
+      const chips = document.getElementById('categoryChips');
+      grid.innerHTML = '';
+      chips.innerHTML = '';
+
+      // "All" chip
+      const allChip = document.createElement('button');
+      allChip.onclick = () => selectCategory('All');
+      allChip.className = `px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition border ${selectedCategory === 'All' ? 'bg-navy text-goldLight border-navy' : 'bg-white text-slate-700 border-slate-200 hover:border-navy'}`;
+      allChip.textContent = currentLang === 'ur' ? 'تمام' : 'All';
+      chips.appendChild(allChip);
+
+      CATEGORIES.forEach(cat => {
+        const count = posts.filter(p => p.status === 'published' && p.category === cat.id).length;
+        const label = currentLang === 'ur' ? cat.ur : cat.id;
+
+        // Grid card
+        const btn = document.createElement('button');
+        btn.onclick = () => {
+          selectCategory(cat.id);
+          document.getElementById('posts').scrollIntoView({ behavior: 'smooth' });
+        };
+        const isActive = selectedCategory === cat.id;
+        btn.className = `p-3.5 rounded-2xl border text-center flex flex-col items-center gap-2 transition card-hover ${isActive ? 'bg-navy text-white border-gold shadow-lg' : 'bg-white border-slate-200 text-slate-800 hover:border-gold'}`;
+        btn.innerHTML = `
+          <div class="w-10 h-10 rounded-xl ${isActive ? 'bg-gold text-navy' : 'bg-slate-100 ' + cat.color} flex items-center justify-center text-lg">
+            <i class="fa-solid ${cat.icon}"></i>
+          </div>
+          <span class="text-[11px] sm:text-xs font-bold leading-snug line-clamp-2">${label}</span>
+          <span class="text-[10px] ${isActive ? 'text-goldLight' : 'text-slate-400'} font-semibold">${count} ${currentLang === 'ur' ? 'پوسٹس' : 'posts'}</span>
+        `;
+        grid.appendChild(btn);
+
+        // Chip
+        const chip = document.createElement('button');
+        chip.onclick = () => selectCategory(cat.id);
+        chip.className = `px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition border ${isActive ? 'bg-crimson text-white border-crimson' : 'bg-white text-slate-700 border-slate-200 hover:border-crimson'}`;
+        chip.textContent = label;
+        chips.appendChild(chip);
+      });
+    }
+
+    function selectCategory(catId) {
+      selectedCategory = catId;
+      renderCategories();
+      renderPosts();
+    }
+
+    function clearSearch() {
+      document.getElementById('searchInput').value = '';
+      renderPosts();
+    }
+
+    function renderPosts() {
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', !query);
+
+      const published = posts.filter(p => p.status === 'published');
+      document.getElementById('statTotalPosts').textContent = published.length;
+
+      const filtered = published.filter(p => {
+        const matchCat = selectedCategory === 'All' || p.category === selectedCategory;
+        const matchQuery = !query ||
+          (p.title_en && p.title_en.toLowerCase().includes(query)) ||
+          (p.title_ur && p.title_ur.toLowerCase().includes(query)) ||
+          (p.description && p.description.toLowerCase().includes(query)) ||
+          (p.category && p.category.toLowerCase().includes(query));
+        return matchCat && matchQuery;
+      });
+
+      document.getElementById('resultsCount').textContent = `${filtered.length} ${currentLang === 'ur' ? 'پوسٹس' : 'posts'}`;
+      const grid = document.getElementById('postsGrid');
+      const empty = document.getElementById('emptyState');
+      grid.innerHTML = '';
+
+      if (filtered.length === 0) {
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      filtered.forEach(post => {
+        const title = (currentLang === 'ur' && post.title_ur) ? post.title_ur : post.title_en;
+        const catObj = CATEGORIES.find(c => c.id === post.category) || { ur: post.category, icon: 'fa-newspaper' };
+        const catLabel = currentLang === 'ur' ? catObj.ur : post.category;
+
+        const card = document.createElement('article');
+        card.className = 'bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm card-hover flex flex-col justify-between';
+        card.innerHTML = `
+          <div>
+            ${post.image_url ? `<img src="${post.image_url}" alt="${title}" class="w-full h-44 object-cover border-b border-slate-100" />` : `<div class="h-2.5 bg-gradient-to-r from-navy via-crimson to-gold"></div>`}
+            <div class="p-5 space-y-2.5">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="text-[11px] font-bold bg-navy/10 text-navy px-2.5 py-1 rounded-full flex items-center gap-1.5">
+                  <i class="fa-solid ${catObj.icon} text-crimson"></i> ${catLabel}
+                </span>
+                ${post.pinned ? `<span class="text-[10px] font-bold bg-gold/25 text-navy px-2 py-0.5 rounded-full"><i class="fa-solid fa-thumbtack text-crimson me-1"></i>${currentLang === 'ur' ? 'اہم' : 'Pinned'}</span>` : ''}
+              </div>
+              <h4 class="font-extrabold text-navy text-base sm:text-lg leading-snug line-clamp-2">${title}</h4>
+              <p class="text-slate-600 text-xs sm:text-sm line-clamp-3 leading-relaxed">${post.description}</p>
+            </div>
+          </div>
+          <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between gap-2">
+            <span class="text-xs text-slate-500 font-medium font-sans-force"><i class="fa-regular fa-calendar me-1 text-crimson"></i>${post.date || ''}</span>
+            <button onclick="openPostModal('${post.id}')" class="bg-navy hover:bg-crimson text-white text-xs font-bold px-3.5 py-2 rounded-xl transition flex items-center gap-1.5">
+              <span>${currentLang === 'ur' ? 'تفصیل / اپلائی' : 'Read More / Apply'}</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function updatePinnedBanner() {
+      const pinned = posts.find(p => p.status === 'published' && p.pinned) || posts.find(p => p.status === 'published');
+      const textEl = document.getElementById('pinnedBannerText');
+      if (!pinned) {
+        textEl.textContent = currentLang === 'ur' ? 'بلوچستان ایجوکیشن حب میں خوش آمدید!' : 'Welcome to Balochistan Education Hub – Asif Shah!';
+        return;
+      }
+      textEl.textContent = (currentLang === 'ur' && pinned.title_ur) ? pinned.title_ur : pinned.title_en;
+      document.getElementById('pinnedBannerBtn').dataset.postId = pinned.id;
+    }
+
+    function viewFirstPinned() {
+      const id = document.getElementById('pinnedBannerBtn').dataset.postId;
+      if (id) openPostModal(id);
+    }
+
+    // ---------- 9. Post Details Modal ----------
+    function openPostModal(id) {
+      const post = posts.find(p => p.id === id);
+      if (!post) return;
+      activePost = post;
+      document.getElementById('modalCategoryBadge').textContent = post.category;
+      document.getElementById('modalDate').textContent = post.date || '';
+      document.getElementById('modalTitle').textContent = (currentLang === 'ur' && post.title_ur) ? post.title_ur : post.title_en;
+      document.getElementById('modalDesc').textContent = post.description;
+      document.getElementById('modalPinnedTag').classList.toggle('hidden', !post.pinned);
+
+      const img = document.getElementById('modalImage');
+      if (post.image_url) { img.src = post.image_url; img.classList.remove('hidden'); }
+      else img.classList.add('hidden');
+
+      const applyBtn = document.getElementById('modalApplyBtn');
+      if (post.link) { applyBtn.href = post.link; applyBtn.classList.remove('hidden'); }
+      else applyBtn.classList.add('hidden');
+
+      const pdfBtn = document.getElementById('modalPdfBtn');
+      if (post.pdf_url) { pdfBtn.href = post.pdf_url; pdfBtn.classList.remove('hidden'); }
+      else pdfBtn.classList.add('hidden');
+
+      document.getElementById('postModal').classList.remove('hidden');
+    }
+
+    function closePostModal() {
+      document.getElementById('postModal').classList.add('hidden');
+    }
+
+    function shareCurrentPost() {
+      if (!activePost) return;
+      const msg = `*${activePost.title_en}*\n\n${activePost.description.slice(0, 200)}...\n\nVia Balochistan Education Hub – Asif Shah\nWhatsApp Channel: https://whatsapp.com/channel/0029VbBDgRrJZg4Bymloxr1J`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    // ---------- 10. Admin Dashboard ----------
+    function populateCategoryDropdown() {
+      const sel = document.getElementById('postCategory');
+      sel.innerHTML = CATEGORIES.map(c => `<option value="${c.id}">${c.id}</option>`).join('');
+    }
+
+    function openAdminModal() {
+      document.getElementById('adminModal').classList.remove('hidden');
+      if (isAdminLoggedIn) showAdminDashboard();
+    }
+
+    function closeAdminModal() {
+      document.getElementById('adminModal').classList.add('hidden');
+    }
+
+    function autoFillAdminLogin() {
+      document.getElementById('adminUser').value = 'asifshah';
+      document.getElementById('adminPass').value = 'balochistan2026';
+      showToast('Credentials auto-filled! Tap Sign In to Dashboard.', 'info');
+    }
+
+    async function handleAdminLogin(e) {
+      e.preventDefault();
+      const user = document.getElementById('adminUser').value.trim();
+      const pass = document.getElementById('adminPass').value;
+
+      if (supabaseClient) {
+        try {
+          const { error } = await supabaseClient.auth.signInWithPassword({ email: user, password: pass });
+          if (error) throw error;
+          isAdminLoggedIn = true;
+          showToast('Signed in via Supabase Auth!', 'success');
+          showAdminDashboard();
+          return;
+        } catch (err) {
+          return showToast('Supabase login failed: ' + err.message, 'error');
+        }
+      }
+
+      // Local demo login (case-insensitive username)
+      if (user.toLowerCase() === 'asifshah' && pass === 'balochistan2026') {
+        isAdminLoggedIn = true;
+        showToast('Welcome to Admin Dashboard, Asif Shah!', 'success');
+        showAdminDashboard();
+      } else {
+        showToast('Invalid credentials. Use asifshah / balochistan2026', 'error');
+      }
+    }
+
+    async function adminLogout() {
+      if (supabaseClient) await supabaseClient.auth.signOut();
+      isAdminLoggedIn = false;
+      document.getElementById('adminDashboardView').classList.add('hidden');
+      document.getElementById('adminLoginView').classList.remove('hidden');
+      document.getElementById('adminLogoutBtn').classList.add('hidden');
+      showToast('Logged out successfully.', 'info');
+    }
+
+    function showAdminDashboard() {
+      document.getElementById('adminLoginView').classList.add('hidden');
+      document.getElementById('adminDashboardView').classList.remove('hidden');
+      document.getElementById('adminLogoutBtn').classList.remove('hidden');
+      renderAdminPostsList();
+    }
+
+    function switchAdminTab(tab) {
+      ['manage', 'editor', 'supabase', 'guide'].forEach(t => {
+        document.getElementById('adminPanel' + t.charAt(0).toUpperCase() + t.slice(1)).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById('tab' + t.charAt(0).toUpperCase() + t.slice(1));
+        if (t === tab) {
+          btn.classList.add('border-crimson', 'text-crimson', 'font-bold');
+          btn.classList.remove('border-transparent', 'text-slate-600');
+        } else {
+          btn.classList.remove('border-crimson', 'text-crimson', 'font-bold');
+          btn.classList.add('border-transparent', 'text-slate-600');
+        }
+      });
+    }
+
+    function renderAdminPostsList() {
+      document.getElementById('adminTotalCount').textContent = posts.length;
+      const list = document.getElementById('adminPostsList');
+      list.innerHTML = '';
+      if (posts.length === 0) {
+        list.innerHTML = `<div class="text-center py-8 text-slate-400 text-sm">No posts yet. Click "New Post" to add one.</div>`;
+        return;
+      }
+      posts.forEach(p => {
+        const row = document.createElement('div');
+        row.className = 'bg-white rounded-2xl border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm';
+        row.innerHTML = `
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${p.status === 'published' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'}">${p.status}</span>
+              ${p.pinned ? `<span class="text-[10px] font-bold bg-gold/30 text-navy px-2 py-0.5 rounded-full"><i class="fa-solid fa-thumbtack text-crimson me-1"></i>Pinned</span>` : ''}
+              <span class="text-[11px] text-slate-500 font-semibold">${p.category}</span>
+            </div>
+            <h5 class="font-bold text-navy text-sm sm:text-base">${p.title_en}</h5>
+            <p class="text-xs text-slate-400">${p.date || ''}</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="editPost('${p.id}')" class="bg-navy/10 hover:bg-navy hover:text-white text-navy text-xs font-bold px-3 py-2 rounded-xl transition">
+              <i class="fa-solid fa-pen-to-square me-1"></i> Edit
+            </button>
+            <button onclick="deletePost('${p.id}')" class="bg-crimson/10 hover:bg-crimson hover:text-white text-crimson text-xs font-bold px-3 py-2 rounded-xl transition">
+              <i class="fa-solid fa-trash me-1"></i> Delete
+            </button>
+          </div>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    function openNewPostEditor() {
+      resetPostForm();
+      document.getElementById('editorHeading').textContent = 'Add New Post';
+      switchAdminTab('editor');
+    }
+
+    function resetPostForm() {
+      document.getElementById('postForm').reset();
+      document.getElementById('editPostId').value = '';
+      document.getElementById('postImageData').value = '';
+      document.getElementById('postImagePreview').classList.add('hidden');
+      document.getElementById('postDate').value = new Date().toISOString().split('T')[0];
+    }
+
+    function previewPostImage(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        document.getElementById('postImageData').value = ev.target.result;
+        const img = document.getElementById('postImagePreview');
+        img.src = ev.target.result;
+        img.classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function savePost(e) {
+      e.preventDefault();
+      const id = document.getElementById('editPostId').value;
+      const status = document.querySelector('input[name="postStatus"]:checked').value;
+      const postObj = {
+        title_en: document.getElementById('postTitleEn').value.trim(),
+        title_ur: document.getElementById('postTitleUr').value.trim(),
+        category: document.getElementById('postCategory').value,
+        date: document.getElementById('postDate').value,
+        description: document.getElementById('postDesc').value.trim(),
+        link: document.getElementById('postLink').value.trim(),
+        pdf_url: document.getElementById('postPdf').value.trim(),
+        image_url: document.getElementById('postImageData').value,
+        pinned: document.getElementById('postPinned').checked,
+        status
+      };
+
+      if (supabaseClient) {
+        try {
+          if (id) {
+            const { error } = await supabaseClient.from('posts').update(postObj).eq('id', id);
+            if (error) throw error;
+          } else {
+            const { error } = await supabaseClient.from('posts').insert([postObj]);
+            if (error) throw error;
+          }
+          await loadPosts();
+          showToast('Post saved to Supabase!', 'success');
+        } catch (err) {
+          return showToast('Supabase save error: ' + err.message, 'error');
+        }
+      } else {
+        if (id) {
+          const idx = posts.findIndex(p => p.id === id);
+          if (idx !== -1) posts[idx] = { ...posts[idx], ...postObj };
+        } else {
+          posts.unshift({ id: 'post-' + Date.now(), ...postObj });
+        }
+        persistLocalPosts();
+        showToast(id ? 'Post updated!' : 'Post saved & published!', 'success');
+      }
+
+      renderAdminPostsList();
+      renderCategories();
+      renderPosts();
+      updatePinnedBanner();
+      switchAdminTab('manage');
+    }
+
+    function editPost(id) {
+      const p = posts.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('editorHeading').textContent = 'Edit Post';
+      document.getElementById('editPostId').value = p.id;
+      document.getElementById('postTitleEn').value = p.title_en || '';
+      document.getElementById('postTitleUr').value = p.title_ur || '';
+      document.getElementById('postCategory').value = p.category || CATEGORIES[0].id;
+      document.getElementById('postDate').value = p.date || '';
+      document.getElementById('postDesc').value = p.description || '';
+      document.getElementById('postLink').value = p.link || '';
+      document.getElementById('postPdf').value = p.pdf_url || '';
+      document.getElementById('postPinned').checked = !!p.pinned;
+      document.getElementById('postImageData').value = p.image_url || '';
+      const img = document.getElementById('postImagePreview');
+      if (p.image_url) { img.src = p.image_url; img.classList.remove('hidden'); }
+      else img.classList.add('hidden');
+      document.querySelector(`input[name="postStatus"][value="${p.status || 'published'}"]`).checked = true;
+      switchAdminTab('editor');
+    }
+
+    async function deletePost(id) {
+      if (supabaseClient) {
+        try {
+          const { error } = await supabaseClient.from('posts').delete().eq('id', id);
+          if (error) throw error;
+          await loadPosts();
+        } catch (err) {
+          return showToast('Delete failed: ' + err.message, 'error');
+        }
+      } else {
+        posts = posts.filter(p => p.id !== id);
+        persistLocalPosts();
+      }
+      renderAdminPostsList();
+      renderCategories();
+      renderPosts();
+      updatePinnedBanner();
+      showToast('Post deleted.', 'info');
+    }
+
+    function copySqlSchema() {
+      const text = document.getElementById('sqlSchemaCode').innerText;
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      showToast('SQL schema copied to clipboard!', 'success');
+    }
+
+    // ---------- 11. AI Student Assistant (Demo Keyword Engine) ----------
+    function toggleAiChat() {
+      document.getElementById('aiChatWindow').classList.toggle('hidden');
+    }
+
+    function sendAiMessage(e) {
+      e.preventDefault();
+      const input = document.getElementById('aiInput');
+      const msg = input.value.trim();
+      if (!msg) return;
+      input.value = '';
+
+      const box = document.getElementById('aiMessages');
+      const userEl = document.createElement('div');
+      userEl.className = 'bg-navy text-white rounded-2xl p-2.5 ms-8 text-xs sm:text-sm';
+      userEl.textContent = msg;
+      box.appendChild(userEl);
+
+      const q = msg.toLowerCase();
+      let reply = 'Thank you for asking! For official updates, please check the categories above or join our WhatsApp Channel: https://whatsapp.com/channel/0029VbBDgRrJZg4Bymloxr1J (Contact: 0331-2880433).';
+
+      if (q.includes('beef') || q.includes('peef') || q.includes('بیف')) {
+        reply = 'BEEF & PEEF Scholarships support deserving Balochistan students from Matric to BS/Master. Required: Local/Domicile, CNIC/B-Form, DMC, Income Certificate & Bonafide. Check the "BEEF and PEEF Scholarships" category for active links!';
+      } else if (q.includes('hec') || q.includes('fata') || q.includes('ایچ ای سی')) {
+        reply = 'HEC Balochistan & FATA Undergraduate Scholarship is fully funded. Apply through scholarship.hec.gov.pk with your Local/Domicile, Matric/FSc certificates, and CNIC. Prepare well for the HAT/aptitude test!';
+      } else if (q.includes('nursing') || q.includes('نرسنگ')) {
+        reply = 'BS Nursing (4-Year) admissions in Balochistan require FSc Pre-Medical (min 50% marks) and Balochistan Domicile. Selected students also receive a monthly stipend.';
+      } else if (q.includes('mdcat') || q.includes('ncat') || q.includes('test')) {
+        reply = 'For MDCAT & NCAT preparation, focus on FSC Biology, Chemistry, Physics, and English MCQs. Check our "Test Preparation Notes" and "Past Papers and MCQs" categories.';
+      } else if (q.includes('job') || q.includes('bpsc') || q.includes('qesco') || q.includes('نوکری')) {
+        reply = 'Government Jobs (BPSC, QESCO, Education Dept, etc.) are updated regularly under the "Government Jobs" category. Always verify last dates and deposit the official bank challan before applying online.';
+      } else if (q.includes('document') || q.includes('کاغذات')) {
+        reply = 'Common required documents: 1) CNIC / B-Form, 2) Balochistan Local/Domicile, 3) Matric & Inter DMCs, 4) Passport-size photos, 5) Father Income Certificate (for scholarships).';
+      }
+
+      setTimeout(() => {
+        const botEl = document.createElement('div');
+        botEl.className = 'bg-white border border-slate-200 rounded-2xl p-3 me-6 text-slate-700 text-xs sm:text-sm shadow-sm';
+        botEl.textContent = reply;
+        box.appendChild(botEl);
+        box.scrollTop = box.scrollHeight;
+      }, 350);
+      box.scrollTop = box.scrollHeight;
+    }
+  </script>
+</body>
+</html>
